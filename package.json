@@ -3,21 +3,109 @@
   "displayName": "AI Character Scanner",
   "description": "Detects hidden AI-Characters in your workspace",
   "version": "0.0.1",
+  "publisher": "quantumVortex1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/QuantumVortex1/ascii-character-scanner"
+  },
+  "bugs": {
+    "url": "https://github.com/QuantumVortex1/ascii-character-scanner/issues"
+  },
+  "keywords": [
+    "ai",
+    "hidden",
+    "ascii",
+    "unicode",
+    "character",
+    "scanner",
+    "lint",
+    "detector",
+    "non-ascii",
+    "greek-question-mark",
+    "cyrillic",
+    "compilation-errors",
+    "hidden-characters"
+  ],
   "engines": {
     "vscode": "^1.108.1"
   },
   "categories": [
+    "Linters",
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "ai-character-scanner.helloWorld",
-        "title": "Hello World"
+        "command": "ai-character-scanner.scanCurrentFile",
+        "title": "ASCII Scanner: Scan Current File"
+      },
+      {
+        "command": "ai-character-scanner.scanWorkspace",
+        "title": "ASCII Scanner: Scan Entire Workspace"
+      },
+      {
+        "command": "ai-character-scanner.clearDiagnostics",
+        "title": "ASCII Scanner: Clear All Warnings"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "ASCII Character Scanner",
+      "properties": {
+        "asciiScanner.enableAutoScan": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan files when opened or changed"
+        },
+        "asciiScanner.includePatterns": {
+          "type": "array",
+          "default": ["**/*.{ts,js,json,txt,md,html,css,xml,yaml,yml}"],
+          "description": "Glob patterns for files to include in workspace scan"
+        },
+        "asciiScanner.excludePatterns": {
+          "type": "array",
+          "default": ["**/node_modules/**", "**/dist/**", "**/out/**", "**/.git/**", "**/build/**", "**/.angular/**"],
+          "description": "Glob patterns for files to exclude from workspace scan"
+        },
+        "asciiScanner.highlightColor": {
+          "type": "string",
+          "default": "rgba(255, 152, 0, 0.15)",
+          "description": "Background color for highlighting non-ASCII characters (supports rgba for transparency)"
+        },
+        "asciiScanner.maxFileSize": {
+          "type": "number",
+          "default": 1048576,
+          "description": "Maximum file size in bytes to scan (default: 1MB)"
+        },
+        "asciiScanner.ignoredCharacters": {
+          "type": "array",
+          "default": [
+            "ä", "ö", "ü", "Ä", "Ö", "Ü", "ß",
+            "à", "á", "â", "ã", "å", "À", "Á", "Â", "Ã", "Å",
+            "è", "é", "ê", "ë", "È", "É", "Ê", "Ë",
+            "ì", "í", "î", "ï", "Ì", "Í", "Î", "Ï",
+            "ò", "ó", "ô", "õ", "Ò", "Ó", "Ô", "Õ",
+            "ù", "ú", "û", "Ù", "Ú", "Û",
+            "ñ", "Ñ", "ç", "Ç", "ý", "ÿ", "Ý",
+            "æ", "Æ", "œ", "Œ", "ø", "Ø",
+            "€", "£", "¥", "¢",
+            "°", "§", "±", "µ", "©", "®", "™",
+            "«", "»", "'", "'", "\"", "\"",
+            "-"
+          ],
+          "description": "Characters to ignore (common European characters, currencies, quotes). These will not be flagged as problematic."
+        },
+        "asciiScanner.enableIgnoreComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable // ascii-scanner-ignore-line comments to suppress warnings"
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",

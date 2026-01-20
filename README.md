@@ -1,71 +1,98 @@
-# ai-character-scanner README
+# ASCII Character Scanner
 
-This is the README for your extension "ai-character-scanner". After writing up a brief description, we recommend including the following sections.
+Detects and highlights problematic non-ASCII characters as AI would place them in your workspace. Focuses on hidden Unicode characters while ignoring common European characters like umlauts and accented letters.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+### 🔍 Smart Character Detection
+- Automatically scans files for suspicious non-ASCII characters
+- Ignores common European characters (ä, ö, ü, é, è, etc.)
+- Detects problematic characters like:
+  - Greek semicolon (\;) that looks like a regular semicolon
+  - Cyrillic letters that resemble Latin letters
+  - Zero-width characters
+  - Other hidden Unicode characters that cause compilation errors
 
-For example if there is an image subfolder under your extension project workspace:
+### 📊 Multiple Scan Modes
+- **Current File Scan**: Scan the active file with detailed output
+- **Workspace Scan**: Scan entire workspace with configurable patterns
+- **Auto-Scan**: Automatically scan files when opened or changed
 
-\!\[feature X\]\(images/feature-x.png\)
+### 🎯 Quick Actions
+- Click on warnings to see Quick Fix options
+- Add ignore comments to specific lines: `// ascii-scanner-ignore-line`
+- Add characters to global ignore list with one click
+- Clickable links in output channel to jump directly to issues
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+### 🎨 Customizable Highlighting
+- Subtle, transparent background highlighting
+- Wavy underline for easy identification
+- Adjustable colors via settings
+- Characters remain readable while being marked
 
-## Requirements
+## Usage
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+### Commands
+
+Open Command Palette (Ctrl+Shift+P / Cmd+Shift+P) and type:
+
+- `ASCII Scanner: Scan Current File` - Scan the active file
+- `ASCII Scanner: Scan Entire Workspace` - Scan all files in workspace
+- `ASCII Scanner: Clear All Warnings` - Remove all diagnostic warnings
+
+### Quick Fixes
+
+When a suspicious character is detected:
+1. Click on the warning or press `Ctrl+.` (Quick Fix)
+2. Choose an action:
+   - **Ignore this line** - Adds `// ascii-scanner-ignore-line` comment
+   - **Add to ignore list** - Adds character to global ignore list
+
+### Ignore Comments
+
+Suppress warnings for specific lines:
+
+```typescript
+const café = "Café";  // ascii-scanner-ignore-line
+const price = "99€";  # ascii-scanner-ignore-line  (Python/Shell)
+```
 
 ## Extension Settings
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
 This extension contributes the following settings:
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+* `asciiScanner.enableAutoScan` - Automatically scan files when opened or changed (default: `true`)
+* `asciiScanner.includePatterns` - Glob patterns for files to include (default: `**/*.{ts,js,json,txt,md,html,css,xml,yaml,yml}`)
+* `asciiScanner.excludePatterns` - Glob patterns to exclude (default: `**/node_modules/**`, `**/dist/**`, etc.)
+* `asciiScanner.highlightColor` - Background color for highlighting (default: `rgba(255, 152, 0, 0.15)`)
+* `asciiScanner.maxFileSize` - Maximum file size to scan in bytes (default: `1048576` = 1MB)
+* `asciiScanner.ignoredCharacters` - Array of characters to ignore (includes common European characters by default)
+* `asciiScanner.enableIgnoreComments` - Enable `// ascii-scanner-ignore-line` comments (default: `true`)
+
+## Examples
+
+### Default Ignored Characters
+
+The extension comes pre-configured to ignore common European characters:
+
+**German/European letters:** ä, ö, ü, Ä, Ö, Ü, ß, à, á, â, ã, å, è, é, ê, ë, ì, í, î, ï, ò, ó, ô, õ, ù, ú, û, ñ, ç, ý, ÿ, æ, œ, ø
+
+**Currencies:** €, £, ¥, ¢
+
+**Typography:** ', ", -
 
 ## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
+- Binary files may produce false positives (add them to exclude patterns)
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
+### 0.0.1
 
-### 1.0.0
+Initial release:
+- Character detection and highlighting
+- Workspace scanning
+- Configurable ignore lists
+- Quick Fix actions
+- Ignore comments support
+- Clickable output links
 
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
